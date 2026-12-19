@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Toaster, toast } from "sonner";
-import type { Movie } from "../../types/movie";
-import { fetchMovies } from "../../services/movieService";
-import { SearchBar } from "../SearchBar/SearchBar";
-import { Loader } from "../Loader/Loader";
-import { MovieGrid } from "../MovieGrid/MovieGrid";
-import { MovieModal } from "../MovieModal/MovieModal";
+
+import type { Movie } from "@/types/movie";
+import { fetchMovies } from "@/services/movieService";
+
+import { SearchBar } from "@/components/SearchBar/SearchBar";
+import { Loader } from "@/components/Loader/Loader";
+import { MovieGrid } from "@/components/MovieGrid/MovieGrid";
+import { MovieModal } from "@/components/MovieModal/MovieModal";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+
 import styles from "./App.module.css";
 
 export function App() {
@@ -49,11 +53,7 @@ export function App() {
       <main className={styles.container}>
         {isLoading && <Loader />}
 
-        {isError && (
-          <p className={styles.error}>
-            Something went wrong. Please try again.
-          </p>
-        )}
+        {isError && <ErrorMessage />}
 
         {!isLoading && !isError && movies.length > 0 && (
           <MovieGrid movies={movies} onSelect={selectMovie} />

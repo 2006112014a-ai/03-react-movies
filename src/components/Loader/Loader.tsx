@@ -2,9 +2,9 @@ import styles from "./Loader.module.css";
 
 export function Loader() {
   return (
-    <div className={styles.text}>
+    <div>
       <span className={styles.loader}></span>
-      <p>Loading movies, please wait...</p>
+      <p className={styles.text}>Loading movies, please wait...</p>
     </div>
   );
 }

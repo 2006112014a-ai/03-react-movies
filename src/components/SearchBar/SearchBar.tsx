@@ -1,9 +1,9 @@
 import { toast } from "sonner";
 import styles from "./SearchBar.module.css";
 
-interface SearchBarProps {
+type SearchBarProps = {
   onSubmit: (query: string) => void;
-}
+};
 
 export function SearchBar({ onSubmit }: SearchBarProps) {
   function handleFormSubmit(formData: FormData) {

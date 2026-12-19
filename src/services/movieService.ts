@@ -1,8 +1,8 @@
-import type { Movie } from "../types/movie";
+import type { Movie } from "@/types/movie";
 
-interface MoviesResponse {
+type MoviesResponse = {
   results: Movie[];
-}
+};
 
 export async function fetchMovies(query: string): Promise<Movie[]> {
   const params = new URLSearchParams({
